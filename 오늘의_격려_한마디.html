@@ -1,0 +1,63 @@
+<!-- ▼ 동탄어린이집 업무공간 「오늘의 격려 한마디」
+     넣을 위치: "○○님, 안녕하세요." 인사말과 미세먼지·날씨 칩 바로 아래,
+               요일 달력(월 28 / 화 29 …) 바로 위
+     이 블록 전체를 그 자리에 붙여넣으세요 ▼ -->
+<div id="cheer-box" style="margin:12px 0 14px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid #ECE6DC;font-family:inherit;box-sizing:border-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <span style="font-size:13px;color:#8A847B">💛 오늘의 격려 한마디</span>
+    <span style="display:flex;gap:6px">
+      <button type="button" onclick="cheerNext()" aria-label="다른 문구" style="padding:4px 10px;border:0;border-radius:999px;background:#EEF2F7;color:#3D5A80;font-size:12px;cursor:pointer">🔄 다른 문구</button>
+      <button type="button" onclick="cheerCopy()" aria-label="복사" style="padding:4px 10px;border:0;border-radius:999px;background:#3D5A80;color:#fff;font-size:12px;cursor:pointer">📋 복사</button>
+    </span>
+  </div>
+  <p id="cheer-text" style="margin:8px 0 0;font-size:16px;line-height:1.5;color:#2B2B2B;font-weight:700;word-break:keep-all"></p>
+  <span id="cheer-msg" style="display:block;font-size:12px;color:#2E7D32;min-height:0"></span>
+</div>
+<script>
+(function(){
+  var L=[
+  "선생님의 따뜻한 손길이 아이들의 하루를 지킵니다 💛",
+  "한 번 더 살피는 눈길이 가장 든든한 안전장치입니다 👀",
+  "아이들이 웃을 수 있는 건 선생님이 곁에 계시기 때문입니다",
+  "오늘도 무사히, 오늘도 행복하게! 고맙습니다 🙏",
+  "\"괜찮겠지\"보다 \"한 번 더 확인\", 그 마음이 아이들을 지킵니다",
+  "등원부터 하원까지, 선생님은 아이들의 든든한 울타리입니다 🏡",
+  "아이들의 안전한 하루, 그 뒤엔 늘 선생님이 계십니다",
+  "선생님의 세심함 덕분에 부모님들이 안심합니다 😊",
+  "선생님의 정성이 아이들의 웃음꽃으로 피어납니다 🌸",
+  "오늘 함께한 놀이가 아이들에게는 평생의 추억이 됩니다",
+  "아이들 눈높이에 맞춘 그 마음, 정말 멋집니다 ✨",
+  "선생님과 함께하는 하루하루가 아이들의 성장입니다 🌱",
+  "작은 칭찬 한마디가 아이의 자신감을 키웁니다",
+  "아이들의 \"선생님 좋아요!\"가 오늘의 가장 큰 선물입니다 🎁",
+  "사랑으로 가르치는 선생님, 늘 응원합니다 💪",
+  "기록 한 줄이 아이들의 성장 이야기가 됩니다 ✍️",
+  "꼼꼼한 일지는 부모님께 드리는 믿음입니다",
+  "바쁜 하루 끝 기록까지, 오늘도 수고 많으셨습니다 📖",
+  "선생님의 관찰이 아이들의 내일을 밝힙니다 🔍",
+  "기록은 사랑의 또 다른 모습입니다",
+  "정성 담긴 일지 한 장이 우리 원의 소중한 자산입니다 📚",
+  "작은 점검 하나가 큰 사고를 막습니다 🛡️",
+  "소독·청소·시설 점검, 보이지 않는 곳까지 고맙습니다 🧼",
+  "꼼꼼한 점검이 아이들의 건강을 지킵니다",
+  "오늘의 점검이 내일의 안전입니다 ✅",
+  "보이지 않는 수고가 가장 빛나는 수고입니다 ⭐",
+  "선생님의 건강과 행복도 아이들만큼 소중합니다 🍀",
+  "힘든 날엔 잠시 쉬어가세요, 우리는 한 팀입니다 🤝",
+  "동탄어린이집의 가장 큰 자랑은 바로 선생님입니다 🏆",
+  "오늘 하루도 정말 고맙습니다. 선생님, 사랑합니다 💛"];
+  var k=new Date(Date.now()+9*3600*1000); // 한국 시간
+  var i=Math.floor(Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate())/86400000)%L.length;
+  var t=document.getElementById("cheer-text"),msg=document.getElementById("cheer-msg");
+  function show(){t.textContent=L[i];msg.textContent="";}
+  show();
+  window.cheerNext=function(){i=(i+1)%L.length;show();};
+  window.cheerCopy=function(){
+    var s="[오늘의 격려 한마디] "+L[i];
+    function done(){msg.textContent="복사됐어요! 일지에 붙여넣기 하세요";}
+    function fb(){var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();done();}
+    if(navigator.clipboard){navigator.clipboard.writeText(s).then(done,fb);}else{fb();}
+  };
+})();
+</script>
+<!-- ▲ 여기까지 ▲ -->
